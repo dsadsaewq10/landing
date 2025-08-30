@@ -1,0 +1,53 @@
+import './App.css';
+import React, { useState } from 'react';
+import Sidebar from './Components/sidebar';
+import Dashboard from './Components/Dashboard';
+import CourseList from './Components/CourseList';
+
+function App() {
+  const [showCourseList, setShowCourseList] = useState(true);
+
+  return (
+    <div className="flex w-screen h-screen overflow-hidden relative">
+      {/* Sidebar */}
+      <div className="flex-shrink-0 w-64 h-screen flex flex-col ">
+        <Sidebar />
+      </div>
+
+      {/* Main content (Dashboard + CourseList) */}
+      <div className="flex flex-1 h-screen w-full overflow-hidden relative">
+        {/* Dashboard */}
+        <div className="flex-1 h-full overflow-y-auto">
+          <Dashboard />
+        </div>
+
+        {/* Course List */}
+        {showCourseList && (
+          <div className="w-80 h-full overflow-y-auto relative p">
+            <CourseList />
+
+            {/* Hide button */}
+            <button
+              onClick={() => setShowCourseList(false)}
+              className="absolute left-3 top-1/2 -translate-y-1/2 -translate-x-1/2 bg-purple-600 text-white w-6 h-6 flex items-center justify-center rounded-full shadow-lg"
+            >
+              &lt;
+            </button>
+          </div>
+        )}
+
+        {/* Show button when hidden */}
+        {!showCourseList && (
+          <button
+            onClick={() => setShowCourseList(true)}
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 bg-purple-600 text-white w-6 h-6 flex items-center justify-center rounded-full shadow-lg"
+          >
+            &gt;
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default App;
